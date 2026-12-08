@@ -1,0 +1,214 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input,
+select,
+textarea {
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+::selection {
+  background: #c7d2fe;
+  color: #312e81;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dashboard entrance animation */
+@keyframes novaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes novaFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Summary cards */
+.nova-stat-card {
+  animation: novaFadeUp 0.55s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nova-stat-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.nova-stat-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.nova-stat-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.nova-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.09);
+}
+
+/* Dashboard sections */
+main > section:nth-of-type(2),
+main > section:nth-of-type(3),
+main > section:nth-of-type(4) {
+  animation: novaFadeUp 0.65s ease both;
+}
+
+main > section:nth-of-type(2) {
+  animation-delay: 0.12s;
+}
+
+main > section:nth-of-type(3) {
+  animation-delay: 0.2s;
+}
+
+main > section:nth-of-type(4) {
+  animation-delay: 0.28s;
+}
+
+/* Buttons */
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Transaction rows */
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+/* Chart panels */
+.recharts-wrapper {
+  animation: novaFadeIn 0.7s ease;
+}
+
+/* Dark mode refinements */
+.nova-dark {
+  background: #0f172a !important;
+  color: #e2e8f0;
+}
+
+.nova-dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.nova-dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.nova-dark .nova-stat-card:hover {
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Mobile improvements */
+@media (max-width: 640px) {
+  main {
+    padding: 1rem !important;
+  }
+
+  .nova-stat-card {
+    padding: 1rem;
+  }
+
+  main > header {
+    align-items: flex-start;
+  }
+
+  main > header > div:last-child {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  main > header > div:last-child button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
